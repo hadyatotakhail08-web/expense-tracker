@@ -86,14 +86,19 @@ Every push to `main` runs the pipeline in the table above. Two details I'm proud
 - SSH open only to my home IP
 - Credentials in AWS Secrets Manager, never in files
 - A Trivy vulnerability scan on the Docker image at every build
-- During this hardening I discovered Gmail app passwords had been committed to git history. I rotated the password first (rotation beats scrubbing), rewrote the history, then moved the live config out of git into a template plus a gitignored file.
+- During this hardening I discovered Gmail app passwords had been committed to git history. I rotated the password first (rotation beats scrubbing), then rewrote the history. The remaining step — making the live credential config survive deploys by design rather than luck — is next on the list below.
 
 ### Stage 7 — Monitoring and alerting
 
 Prometheus scrapes both the app (I added request-count and request-latency metrics to the Flask code myself) and Node Exporter (server stats). Grafana shows it on dashboards. Alertmanager emails me. I didn't believe it worked until I'd fired every kind of alert:
 
+![Grafana dashboard — live system metrics](docs/img/grafana.png)
+
+![Prometheus targets — all healthy](docs/img/targets.png)
+
 - Deliberate outage test: `docker compose stop app` → alert pending for 2 minutes → FIRING email arrives → restart → RESOLVED email arrives. Timed and verified end to end.
 - Discovered `send_resolved` defaults to off, meaning recovery emails are silently dropped unless explicitly enabled. An observability gap you only find by testing both directions.
+- Not just drills: the disk-space alert fired for real when the server hit 91% — the email pipeline delivered the FIRING and RESOLVED emails on a genuine incident, after I'd repaired a rotated credential the live config had missed.
 
 ## Real incidents (each with a fix committed in code)
 
@@ -108,17 +113,27 @@ The whole platform runs on roughly the cost of one meal a month, because of choi
 
 ## What's next
 
+- Make the alertmanager credential deploy-proof: template with a placeholder in git, real values in a gitignored file, so deploys can never clobber the live config
 - Fix the docker volume layout (structural solution to incident 2)
 - Migrate to Kubernetes (EKS) and add GitOps with ArgoCD
 - Backups and restore drills
 - More incident drills, each with a short written postmortem
 - Move monitoring off the app server, so the dashboards survive the app server dying (external heartbeat first)
-- Write the operations manual: deploy/rollback steps, AppDown response, database backup and restore, cold start after a reboot, monthly cost check
+
+## Operations manual
+
+The runbooks live in [docs/runbooks](docs/runbooks): deploy and rollback steps, app-down response, database backup and restore, cold start after a reboot, and the monthly cost check.
 
 ## Run it locally
 
+```bash
+git clone https://github.com/hadyatotakhail08-web/expense-tracker.git
+cd expense-tracker
+docker compose up -d
+curl http://localhost:5050/health
+```
 
-The app runs on port 5050. (Fun fact: not 5000, because on a Mac that port is taken by AirPlay — my first encounter with "the port is already in use for a reason you'd never guess".)
+The app answers on port 5050. (Fun fact: not 5000, because on a Mac that port is taken by AirPlay — my first encounter with "the port is already in use for a reason you'd never guess".)
 
 ## The other repos in this platform
 

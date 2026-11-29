@@ -5,3 +5,4 @@ __pycache__/
 monitoring/alertmanager.yml
 monitoring/alertmanager.yml
 replacements.txt
+monitoring/alertmanager.local.yml

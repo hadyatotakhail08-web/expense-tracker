@@ -35,7 +35,7 @@ services:
     ports:
       - "127.0.0.1:9093:9093"
     volumes:
-      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./monitoring/alertmanager.local.yml:/etc/alertmanager/alertmanager.yml
 
   grafana:
     image: grafana/grafana:11.2.0
@@ -48,3 +48,4 @@ volumes:
   expense-data:
   prometheus-data:
   grafana-data:
+monitoring/alertmanager.local.yml

@@ -6,7 +6,7 @@ services:
     ports:
       - "5050:5050"
     volumes:
-      - expense-data:/app
+     - expense-data:/app/data
     restart: always
 
   node-exporter:

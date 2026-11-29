@@ -111,6 +111,8 @@ Prometheus scrapes both the app (I added request-count and request-latency metri
 
 The whole platform runs on roughly the cost of one meal a month, because of choices, not luck: a small instance, a $10 budget with an email alert at 80%, resources tagged for cost tracking, the server stopped when not in use, and one forgotten dev instance that quietly billed for a month — my own lesson that a budget needs a monthly console check alongside it.
 
+The actual numbers: [docs/cost-report.md](docs/cost-report.md)
+
 ## What's next
 
 - Make the alertmanager credential deploy-proof: template with a placeholder in git, real values in a gitignored file, so deploys can never clobber the live config

@@ -20,7 +20,7 @@ REQUEST_LATENCY = Histogram(
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-fallback")
 import os
-DATA_DIR = os.environ.get("DATA_DIR", "/app/data")
+DATA_DIR = os.environ.get("DATA_DIR", "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 DB_PATH = os.path.join(DATA_DIR, "expenses.db")
 

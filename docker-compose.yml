@@ -3,6 +3,8 @@ services:
     build: .
     env_file:
       - .env
+    environment:
+      - DATA_DIR=/app/data
     ports:
       - "5050:5050"
     volumes:

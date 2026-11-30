@@ -106,6 +106,7 @@ Prometheus scrapes both the app (I added request-count and request-latency metri
 2. **Docker kept serving old code.** A named volume was shadowing the app's code folder. Docker only seeds a named volume from the image when the volume is first created — so no rebuild ever reached the running container. It looked up to date but silently ran the old version. Lesson: verify what's inside the container, not what should be.
 3. **nginx "running" but serving nothing.** After a config repair, `systemctl status` showed green but listening sockets showed nothing on 443 — the process was alive with stale state. Fixed the playbook to restart the service after config changes. Lesson: a live process is not a working service; prove it with a real request.
 4. **YAML indentation and the paste buffer.** Several pipeline failures came from pasting blocks at the wrong indentation or mixing tabs and spaces — one job ended up nested inside another. Habit formed: write config in an editor with spaces, read the whole file back before committing.
+5. **Every incident above has a postmortem in [docs/postmortems](docs/postmortems) — including a real disk-pressure incident caught by my own alerting, and drills for app-down, monitoring-down, and a timed full-server cold start (~2 minutes to fully serving).
 
 ## Cost
 

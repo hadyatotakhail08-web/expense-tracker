@@ -86,7 +86,7 @@ Every push to `main` runs the pipeline in the table above. Two details I'm proud
 - SSH open only to my home IP
 - Credentials in AWS Secrets Manager, never in files
 - A Trivy vulnerability scan on the Docker image at every build
-- During this hardening I discovered Gmail app passwords had been committed to git history. I rotated the password first (rotation beats scrubbing), then rewrote the history. The remaining step — making the live credential config survive deploys by design rather than luck — is next on the list below.
+- During this hardening I discovered Gmail app passwords had been committed to git history. I rotated the password first (rotation beats scrubbing), then rewrote the history. The remaining step — making the live credential config survive deploys by design rather than luck. During this hardening I discovered Gmail app passwords had been committed to git history. I rotated the password first (rotation beats scrubbing), then rewrote the history, then moved the live credential config out of git into a template plus a gitignored runtime file, so deploys can never overwrite it.
 
 ### Stage 7 — Monitoring and alerting
 
@@ -115,8 +115,6 @@ The actual numbers: [docs/cost-report.md](docs/cost-report.md)
 
 ## What's next
 
-- Make the alertmanager credential deploy-proof: template with a placeholder in git, real values in a gitignored file, so deploys can never clobber the live config
-- Fix the docker volume layout (structural solution to incident 2)
 - Migrate to Kubernetes (EKS) and add GitOps with ArgoCD
 - Backups and restore drills
 - More incident drills, each with a short written postmortem

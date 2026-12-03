@@ -49,17 +49,12 @@ jobs:
     runs-on: [self-hosted, web]
     environment: production
     steps:
-      - name: Pull latest code
+      - name: Restart app to pick up the newly built image
         run: |
-          cd /opt/expense-tracker
-          sudo git pull
-      - name: Apply Kubernetes manifests
-        run: |
-          cd /opt/expense-tracker
-          sudo k3s kubectl apply -f k8s/
+          sudo k3s kubectl rollout restart deployment/expense-app
       - name: Health check
         run: |
-          sleep 15
+          sleep 20
           curl -f https://app.thehimma.com/health
 
   

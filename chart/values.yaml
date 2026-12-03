@@ -1,0 +1,33 @@
+appName: expense-app
+appLabel: expense
+
+replicaCount: 2
+
+image:
+  repository: ghcr.io/hadyatotakhail08-web/expense-tracker
+  tag: latest
+  pullPolicy: IfNotPresent
+
+containerPort: 5050
+
+env: production
+
+probes:
+  path: /health
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+ingress:
+  host: app.thehimma.com
+  tlsSecret: app-tls
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPU: 70

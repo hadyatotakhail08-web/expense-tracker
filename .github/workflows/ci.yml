@@ -53,12 +53,14 @@ jobs:
         run: |
           cd /opt/expense-tracker
           sudo git pull
-      - name: Rebuild and restart the app
+      - name: Apply Kubernetes manifests
         run: |
           cd /opt/expense-tracker
-          sudo docker compose up -d --build
-
+          sudo k3s kubectl apply -f k8s/
       - name: Health check
         run: |
-          sleep 10
+          sleep 15
           curl -f https://app.thehimma.com/health
+
+  
+  

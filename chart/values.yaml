@@ -14,6 +14,7 @@ env: production
 
 probes:
   path: /health
+  livenessTimeoutSeconds: 5
 
 resources:
   requests:

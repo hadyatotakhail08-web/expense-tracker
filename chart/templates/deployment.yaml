@@ -33,6 +33,7 @@ spec:
             httpGet:
               path: {{ .Values.probes.path }}
               port: {{ .Values.containerPort }}
+              timeoutSeconds: {{ .Values.probes.livenessTimeoutSeconds }}
             initialDelaySeconds: 15
             periodSeconds: 20
           resources:
